@@ -3,13 +3,13 @@ on:
   push:
     branches:
       - develop
-  jobs:
-    build:
-      runs-on: ubuntu-latest # Use the public ubuntu runner
-      steps:
-        - name: Checkout code      #Commit based checkout
-          uses: actions/checkout@v4
-          
-        - name: docker build
-          run: |
-            docker build -t my-app:latest -f .docker/Dockerfile .
+jobs:
+  build:
+    runs-on: ubuntu-latest # Use the public ubuntu runner
+    steps:
+      - name: Checkout code      #Commit based checkout
+        uses: actions/checkout@v4
+        
+      - name: docker build
+        run: |
+          docker build -t my-app:latest -f .docker/Dockerfile .
